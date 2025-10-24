@@ -22,19 +22,19 @@ const data = {
   navMain: [
     {
       title: "新建会话",
-      url: "#",
+      url: "/",
       icon: CirclePlus,
     },
     {
       title: "项目管理",
-      url: "#",
+      url: "/project",
       icon: FolderOpenDot,
     },
   ],
   favorites: [
     {
       name: "修复BUG",
-      url: "#",
+      url: "/id",
       emoji: "",
     },
   ],
