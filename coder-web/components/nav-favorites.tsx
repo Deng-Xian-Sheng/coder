@@ -35,6 +35,7 @@ export function NavFavorites({
 
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+      <DropdownMenuSeparator />
       <SidebarGroupLabel>项目下的会话</SidebarGroupLabel>
       <SidebarMenu>
         {favorites.map((item) => (
