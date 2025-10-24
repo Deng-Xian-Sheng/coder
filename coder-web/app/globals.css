@@ -45,71 +45,111 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Paper Light */
+  --background: oklch(0.985 0.02 95);
+  /* 奶油纸白 */
+  --foreground: oklch(0.22 0.03 70);
+  /* 暖墨色文字 */
+
+  --card: oklch(0.99 0.015 95);
+  --card-foreground: oklch(0.22 0.03 70);
+  --popover: oklch(0.99 0.015 95);
+  --popover-foreground: oklch(0.22 0.03 70);
+
+  --primary: oklch(0.29 0.045 70);
+  /* 暖黑咖，按钮底色 */
+  --primary-foreground: oklch(0.985 0.015 95);
+  /* 纸白文字 */
+
+  --secondary: oklch(0.965 0.02 95);
+  /* 轻微分层 */
+  --secondary-foreground: oklch(0.26 0.03 70);
+
+  --muted: oklch(0.965 0.015 95);
+  --muted-foreground: oklch(0.52 0.02 70);
+  /* 次要文字 */
+
+  --accent: oklch(0.94 0.04 85);
+  /* 柔和蜂蜜色高亮 */
+  --accent-foreground: oklch(0.23 0.03 70);
+
+  --destructive: oklch(0.57 0.17 25);
+  /* 温暖的红橙 */
+  --border: oklch(0.915 0.015 95);
+  --input: oklch(0.915 0.015 95);
+  --ring: oklch(0.70 0.045 85);
+  /* 暖调焦点环 */
+
+  /* Solarized-inspired charts（低饱和、护眼） */
+  --chart-1: oklch(0.68 0.16 55);
+  /* yellow/amber */
+  --chart-2: oklch(0.62 0.12 130);
+  /* green */
+  --chart-3: oklch(0.60 0.11 210);
+  /* cyan */
+  --chart-4: oklch(0.63 0.12 240);
+  /* blue */
+  --chart-5: oklch(0.62 0.12 320);
+  /* magenta */
+
+  /* Sidebar（略深一点，像米色护眼侧栏） */
+  --sidebar: oklch(0.975 0.02 95);
+  --sidebar-foreground: oklch(0.22 0.03 70);
+  --sidebar-primary: oklch(0.29 0.045 70);
+  --sidebar-primary-foreground: oklch(0.985 0.015 95);
+  --sidebar-accent: oklch(0.95 0.03 85);
+  --sidebar-accent-foreground: oklch(0.23 0.03 70);
+  --sidebar-border: oklch(0.91 0.015 95);
+  --sidebar-ring: oklch(0.70 0.045 85);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Warm Ink Dark */
+  --background: oklch(0.18 0.02 70);
+  /* 暖黑，不刺眼 */
+  --foreground: oklch(0.96 0.02 95);
+  /* 奶油白文字 */
+
+  --card: oklch(0.22 0.02 70);
+  --card-foreground: oklch(0.96 0.02 95);
+  --popover: oklch(0.22 0.02 70);
+  --popover-foreground: oklch(0.96 0.02 95);
+
+  --primary: oklch(0.82 0.14 80);
+  /* 暖金主色（按钮） */
+  --primary-foreground: oklch(0.21 0.02 70);
+
+  --secondary: oklch(0.25 0.02 70);
+  --secondary-foreground: oklch(0.94 0.02 95);
+
+  --muted: oklch(0.25 0.015 70);
+  --muted-foreground: oklch(0.74 0.03 85);
+
+  --accent: oklch(0.27 0.02 80);
+  /* 暖棕分层 */
+  --accent-foreground: oklch(0.96 0.015 95);
+
+  --destructive: oklch(0.70 0.16 25);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.60 0.04 85);
+
+  /* Charts（暗色下稍微更亮一点） */
+  --chart-1: oklch(0.75 0.18 70);
+  --chart-2: oklch(0.70 0.15 135);
+  --chart-3: oklch(0.72 0.15 210);
+  --chart-4: oklch(0.70 0.15 245);
+  --chart-5: oklch(0.74 0.16 305);
+
+  --sidebar: oklch(0.22 0.02 70);
+  --sidebar-foreground: oklch(0.96 0.02 95);
+  --sidebar-primary: oklch(0.82 0.14 80);
+  --sidebar-primary-foreground: oklch(0.21 0.02 70);
+  --sidebar-accent: oklch(0.25 0.02 70);
+  --sidebar-accent-foreground: oklch(0.94 0.02 95);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.60 0.04 85);
 }
 
 @layer base {
