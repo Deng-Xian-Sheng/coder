@@ -35,7 +35,6 @@ const data = {
     {
       name: "修复BUG",
       url: "/id",
-      emoji: "",
     },
   ],
 }
