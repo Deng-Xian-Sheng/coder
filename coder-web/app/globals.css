@@ -155,8 +155,11 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    --font-noto-sans-sc: var(--font-noto-sans-sc);
+    --font-geist-mono: var(--font-geist-mono);
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-geist-mono), var(--font-noto-sans-sc), sans-serif;
   }
 }
