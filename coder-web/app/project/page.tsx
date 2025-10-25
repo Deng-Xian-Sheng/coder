@@ -8,16 +8,19 @@ export default function Page() {
                     项目:项目文件夹名称
                 </h1>
             </div>
-            <div className="flex-2">
-                <div className="grid w-full gap-3">
-                    <Label htmlFor="message-2">提示词</Label>
-                    <Textarea placeholder="项目介绍、需求、逻辑、当前的任务……" id="message-2" />
-                    <p className="text-muted-foreground text-sm">
-                        及时更改它，让模型了解你的研发进度；它被附加到每个会话中，多会话复用。
-                    </p>
+            <div className="flex-2 flex justify-center">
+                <div className="w-full max-w-2xl">
+                    <div className="grid w-full gap-3">
+                        <Label htmlFor="message-2">提示词</Label>
+                        <Textarea placeholder="项目介绍、需求、逻辑、当前的任务……" id="message-2" className="min-h-24" />
+                        <p className="text-muted-foreground text-sm">
+                            及时更改它，让模型了解你的研发进度；它被附加到每个会话中，多会话复用。
+                        </p>
+                    </div>
                 </div>
             </div>
             <div className="flex-7">
+                
             </div>
         </div>
     )
