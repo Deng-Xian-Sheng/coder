@@ -60,8 +60,8 @@ export default function Page() {
     
     return (
         <div className="flex flex-col">
-            <div className="flex-1">
-                <h1 className="scroll-m-20 text-center text-5xl font-extralight tracking-wider text-balance">
+            <div className="flex-1 flex justify-center">
+                <h1 className="scroll-m-20 text-5xl font-extralight tracking-wider text-balance">
                     项目:项目文件夹名称
                 </h1>
             </div>
