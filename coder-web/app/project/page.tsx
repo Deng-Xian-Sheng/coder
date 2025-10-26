@@ -8,6 +8,7 @@ import { useState, useCallback } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { TextareaWithScrollbar } from "@/components/textarea-scrollbar"
 import { toast } from "sonner"
+import { Progress } from "@/components/ui/progress"
 
 export const mockFileTree = [
     {
@@ -71,17 +72,18 @@ export default function Page() {
                 <div className="w-full max-w-2xl">
                     <div className="grid w-full gap-3">
                         <Label>项目文件</Label>
-                        {loading && <p className="text-sm text-muted-foreground">加载中...</p>}
-                        {error && <p className="text-sm text-destructive">加载失败: {error.message}</p>}
-                        {!loading && !error && (
-                            <ScrollArea className="max-h-[50vh] min-h-[200px] w-full border rounded-md p-2">
+                        <Progress value={50} />
+                        <ScrollArea className="max-h-[50vh] min-h-[200px] w-full border rounded-md p-2">
+                            {loading && <p className="text-sm text-muted-foreground">加载中...</p>}
+                            {error && <p className="text-sm text-destructive">加载失败: {error.message}</p>}
+                            {!loading && !error && (
                                 <FileTree
                                     data={data}
                                     selectedPaths={selectedFiles}
                                     onSelectionChange={handleSelectionChange}
                                 />
-                            </ScrollArea>
-                        )}
+                            )}
+                        </ScrollArea>
                         <p className="text-muted-foreground text-xs">
                             已选择 {selectedFiles.length} 个文件
                         </p>
