@@ -7,6 +7,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { Toaster } from "@/components/ui/sonner"
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -37,9 +38,14 @@ export default function RootLayout({
       >
         <SidebarProvider>
           <AppSidebar />
-          <SidebarTrigger className="ml-2 mt-2"/>
+          <SidebarTrigger className="ml-2 mt-2" />
           <SidebarInset className="mt-4 mr-4 mb-4">
             {children}
+            <Toaster
+              position="top-center"  // 或 bottom-right 等
+              richColors
+              expand={true}
+            />
           </SidebarInset>
         </SidebarProvider>
       </body>
