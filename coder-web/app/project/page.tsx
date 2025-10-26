@@ -44,12 +44,20 @@ export const mockFileTree = [
 ]
 export default function Page() {
     const { data, loading, error } = { data: mockFileTree, loading: false, error: null }
+    
+    // tokens 相关的状态
+    // todo 调用接口获得真实数据
+    const currentTokens = 1234
+    const maxTokens = 4096
+    const progressValue = (currentTokens / maxTokens) * 100
+
     const [selectedFiles, setSelectedFiles] = useState<string[]>([])
     const handleSelectionChange = useCallback(async (paths: string[]) => {
         // 更新本地状态
         setSelectedFiles(paths);
         toast(paths)
     }, []);
+    
     return (
         <div className="flex flex-col">
             <div className="flex-1">
@@ -57,7 +65,7 @@ export default function Page() {
                     项目:项目文件夹名称
                 </h1>
             </div>
-            <div className="flex-2 flex justify-center mt-8">
+            <div className="flex-2 flex justify-center mt-2">
                 <div className="w-full max-w-2xl">
                     <div className="grid w-full gap-3">
                         <Label>提示词</Label>
@@ -72,7 +80,16 @@ export default function Page() {
                 <div className="w-full max-w-2xl">
                     <div className="grid w-full gap-3">
                         <Label>项目文件</Label>
-                        <Progress value={50} />
+                        {/* 进度条与 tokens 描述的容器 */}
+                        <div className="flex items-center gap-3">
+                            <span className="text-sm text-muted-foreground whitespace-nowrap">
+                                {currentTokens.toLocaleString()} tokens
+                            </span>
+                            <Progress value={progressValue} className="flex-1"/>
+                            <span className="text-sm text-muted-foreground whitespace-nowrap">
+                                {maxTokens.toLocaleString()} tokens
+                            </span>
+                        </div>
                         <ScrollArea className="max-h-[50vh] min-h-[200px] w-full border rounded-md p-2">
                             {loading && <p className="text-sm text-muted-foreground">加载中...</p>}
                             {error && <p className="text-sm text-destructive">加载失败: {error.message}</p>}
