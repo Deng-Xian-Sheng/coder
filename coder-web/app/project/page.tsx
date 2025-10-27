@@ -69,7 +69,7 @@ export default function Page() {
                 <div className="w-full max-w-2xl">
                     <div className="grid w-full gap-3">
                         <Label>提示词</Label>
-                        <TextareaWithScrollbar placeholder="项目介绍、需求、逻辑、当前的任务……" className="max-h-24" />
+                        <TextareaWithScrollbar placeholder="项目介绍、需求、逻辑、当前的任务……" className="max-h-24 bg-muted/30" />
                         <p className="text-muted-foreground text-xs">
                             及时更改它，让模型了解你的研发进度；它被附加到每个会话中，多会话复用。
                         </p>
@@ -90,7 +90,7 @@ export default function Page() {
                                 {maxTokens.toLocaleString()} tokens
                             </span>
                         </div>
-                        <ScrollArea className="max-h-[50vh] min-h-[200px] w-full border rounded-md p-2">
+                        <ScrollArea className="max-h-[50vh] min-h-[200px] w-full border rounded-md p-2 bg-card/30">
                             {loading && <p className="text-sm text-muted-foreground">加载中...</p>}
                             {error && <p className="text-sm text-destructive">加载失败: {error.message}</p>}
                             {!loading && !error && (
