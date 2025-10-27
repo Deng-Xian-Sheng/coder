@@ -47,7 +47,7 @@ export function PromptInputWithActions() {
       onValueChange={setInput}
       isLoading={isLoading}
       onSubmit={handleSubmit}
-      className="w-full max-w-(--breakpoint-md) bg-card/30"
+      className="w-full max-w-2xl bg-card/50"
     >
       {files.length > 0 && (
         <div className="flex flex-wrap gap-2 pb-2">
