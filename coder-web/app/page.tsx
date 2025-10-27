@@ -16,12 +16,18 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+import { HelpCircle } from "lucide-react"
 
-type Status = {
+type ModelSelect = {
   value: string
   label: string
 }
-const statuses: Status[] = [
+const modelSelects: ModelSelect[] = [
   {
     value: "GLM4.6",
     label: "智谱4.6",
@@ -33,8 +39,13 @@ const statuses: Status[] = [
 ]
 
 export default function Page() {
-  const [open, setOpen] = React.useState(false)
-  const [selectedStatus, setSelectedStatus] = React.useState<Status | null>(
+  const [dialogModelOpen, setDialogModelOpen] = React.useState(false)
+  const [selectedDialogModel, setSelectedDialogModel] = React.useState<ModelSelect | null>(
+    null
+  )
+
+  const [writeFileModelOpen, setWriteFileModelOpen] = React.useState(false)
+  const [selectedWriteFileModel, setSelectedWriteFileModel] = React.useState<ModelSelect | null>(
     null
   )
 
@@ -45,14 +56,14 @@ export default function Page() {
         <h1 className="text-5xl font-extralight tracking-wider">
           项目:项目文件夹名称
         </h1>
-        <div className="flex gap-4">
-          {/* 模型选择 */}
+        <div className="flex gap-4 space-x-4">
+          {/* 对话模型选择 */}
           <div className="flex items-center space-x-1">
             <p className="text-muted-foreground text-base">对话模型:</p>
-            <Popover open={open} onOpenChange={setOpen}>
+            <Popover open={dialogModelOpen} onOpenChange={setDialogModelOpen}>
               <PopoverTrigger asChild>
                 <Button variant="outline" className="p-1 h-6 max-w-40 text-muted-foreground text-sm">
-                  {selectedStatus ? <>{selectedStatus.label}</> : <>+选择模型</>}
+                  {selectedDialogModel ? <>{selectedDialogModel.label}</> : <>+选择模型</>}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="p-0 w-[170px]" side="right" align="start">
@@ -61,16 +72,16 @@ export default function Page() {
                   <CommandList>
                     <CommandEmpty>未匹配到任何结果。</CommandEmpty>
                     <CommandGroup>
-                      {statuses.map((status) => (
+                      {modelSelects.map((status) => (
                         <CommandItem
                           key={status.value}
                           value={status.value}
                           onSelect={(value) => {
-                            setSelectedStatus(
-                              statuses.find((priority) => priority.value === value) ||
+                            setSelectedDialogModel(
+                              modelSelects.find((priority) => priority.value === value) ||
                               null
                             )
-                            setOpen(false)
+                            setDialogModelOpen(false)
                           }}
                         >
                           {status.label}
@@ -81,6 +92,60 @@ export default function Page() {
                 </Command>
               </PopoverContent>
             </Popover>
+            {/* 添加带tooltip的问号图标 */}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <p>与你对话、复杂推理、输出代码</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
+          {/* 写文件模型选择 */}
+          <div className="flex items-center space-x-1">
+            <p className="text-muted-foreground text-base">写文件模型:</p>
+            <Popover open={writeFileModelOpen} onOpenChange={setWriteFileModelOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="outline" className="p-1 h-6 max-w-40 text-muted-foreground text-sm">
+                  {selectedWriteFileModel ? <>{selectedWriteFileModel.label}</> : <>+选择模型</>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="p-0 w-[170px]" side="right" align="start">
+                <Command>
+                  <CommandInput placeholder="搜索模型……" />
+                  <CommandList>
+                    <CommandEmpty>未匹配到任何结果。</CommandEmpty>
+                    <CommandGroup>
+                      {modelSelects.map((status) => (
+                        <CommandItem
+                          key={status.value}
+                          value={status.value}
+                          onSelect={(value) => {
+                            setSelectedWriteFileModel(
+                              modelSelects.find((priority) => priority.value === value) ||
+                              null
+                            )
+                            setWriteFileModelOpen(false)
+                          }}
+                        >
+                          {status.label}
+                        </CommandItem>
+                      ))}
+                    </CommandGroup>
+                  </CommandList>
+                </Command>
+              </PopoverContent>
+            </Popover>
+            {/* 添加带tooltip的问号图标 */}
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <p>将代码写到文件、生成会话标题</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
         </div>
       </div>
