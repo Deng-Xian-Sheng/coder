@@ -47,15 +47,15 @@ export default function Page() {
         </h1>
         <div className="flex gap-4">
           {/* 模型选择 */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-1">
             <p className="text-muted-foreground text-base">对话模型:</p>
             <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger asChild>
-                <Button variant="outline" className="max-w-40 text-muted-foreground text-sm">
+                <Button variant="outline" className="p-1 h-6 max-w-40 text-muted-foreground text-sm">
                   {selectedStatus ? <>{selectedStatus.label}</> : <>+选择模型</>}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="p-0 w-[200px]" side="right" align="start">
+              <PopoverContent className="p-0 w-[170px]" side="right" align="start">
                 <Command>
                   <CommandInput placeholder="搜索模型……" />
                   <CommandList>
