@@ -52,11 +52,11 @@ export default function Page() {
   return (
     <div className="grid h-full grid-rows-[auto_1fr_1fr] gap-4">
       {/* 顶部区域：自动高度 */}
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-8">
         <h1 className="text-5xl font-extralight tracking-wider">
           项目:项目文件夹名称
         </h1>
-        <div className="flex gap-4 space-x-4">
+        <div className="flex gap-8">
           {/* 对话模型选择 */}
           <div className="flex items-center space-x-1">
             <p className="text-muted-foreground text-base">对话模型:</p>
