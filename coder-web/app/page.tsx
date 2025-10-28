@@ -22,6 +22,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { HelpCircle } from "lucide-react"
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
 
 type ModelSelect = {
   value: string
@@ -48,6 +50,8 @@ export default function Page() {
   const [selectedWriteFileModel, setSelectedWriteFileModel] = React.useState<ModelSelect | null>(
     null
   )
+
+  const [IsAddProjectFile, SetIsAddProjectFile] = React.useState(true)
 
   return (
     <div className="grid h-full grid-rows-[auto_1fr_1fr] gap-4">
@@ -98,7 +102,7 @@ export default function Page() {
                 <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <p>与你对话、复杂推理、输出代码</p>
+                <p>与你对话、复杂推理、输出代码。<br/>这是一个全局参数，存储在~/.coder的配置文件中。</p>
               </TooltipContent>
             </Tooltip>
           </div>
@@ -143,7 +147,20 @@ export default function Page() {
                 <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <p>将代码写到文件、生成会话标题</p>
+                <p>将代码写到文件、生成会话标题。<br />这是一个全局参数，存储在~/.coder的配置文件中。</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
+          {/* 附加项目文件和提示词到会话 */}
+          <div className="flex items-center space-x-2">
+            <Label htmlFor="IsAddProjectFile" className="text-base text-muted-foreground">附加项目文件</Label>
+            <Switch id="IsAddProjectFile" checked={IsAddProjectFile} onCheckedChange={SetIsAddProjectFile}/>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <HelpCircle className="h-4 w-4 text-muted-foreground cursor-help" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <p>附加项目文件、提示词到会话</p>
               </TooltipContent>
             </Tooltip>
           </div>
