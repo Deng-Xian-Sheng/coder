@@ -9,6 +9,16 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { TextareaWithScrollbar } from "@/components/textarea-scrollbar"
 import { toast } from "sonner"
 import { Progress } from "@/components/ui/progress"
+import { IconFile } from "@tabler/icons-react"
+import { Button } from "@/components/ui/button"
+import {
+    Empty,
+    EmptyContent,
+    EmptyDescription,
+    EmptyHeader,
+    EmptyMedia,
+    EmptyTitle,
+} from "@/components/ui/empty"
 
 export const mockFileTree = [
     {
@@ -44,7 +54,7 @@ export const mockFileTree = [
 ]
 export default function Page() {
     const { data, loading, error } = { data: mockFileTree, loading: false, error: null }
-    
+
     // tokens 相关的状态
     // todo 调用接口获得真实数据
     const currentTokens = 1234
@@ -57,7 +67,7 @@ export default function Page() {
         setSelectedFiles(paths);
         toast(paths)
     }, []);
-    
+
     return (
         <div className="flex flex-col">
             <div className="flex-1 flex justify-center">
@@ -85,7 +95,7 @@ export default function Page() {
                             <span className="text-sm text-muted-foreground whitespace-nowrap">
                                 {currentTokens.toLocaleString()} tokens
                             </span>
-                            <Progress value={progressValue} className="flex-1"/>
+                            <Progress value={progressValue} className="flex-1" />
                             <span className="text-sm text-muted-foreground whitespace-nowrap">
                                 {maxTokens.toLocaleString()} tokens
                             </span>
@@ -93,12 +103,25 @@ export default function Page() {
                         <ScrollArea className="max-h-[50vh] min-h-[200px] w-full border rounded-md p-2 bg-card/50">
                             {loading && <p className="text-sm text-muted-foreground">加载中...</p>}
                             {error && <p className="text-sm text-destructive">加载失败: {error.message}</p>}
-                            {!loading && !error && (
+                            {!loading && !error && data && data.length > 0 && (
                                 <FileTree
                                     data={data}
                                     selectedPaths={selectedFiles}
                                     onSelectionChange={handleSelectionChange}
                                 />
+                            )}
+                            {!loading && !error && (!data || data.length == 0) && (
+                                <Empty className="border border-dashed">
+                                    <EmptyHeader>
+                                        <EmptyMedia variant="icon">
+                                            <IconFile/>
+                                        </EmptyMedia>
+                                        <EmptyTitle>没有项目文件</EmptyTitle>
+                                        <EmptyDescription>
+                                            在项目文件夹下创建文件后再来看看
+                                        </EmptyDescription>
+                                    </EmptyHeader>
+                                </Empty>
                             )}
                         </ScrollArea>
                         <p className="text-muted-foreground text-xs">
