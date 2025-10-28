@@ -40,6 +40,9 @@ export function PromptInputWithActions() {
       uploadInputRef.current.value = ""
     }
   }
+  
+  // 添加一个计算属性来判断是否可以发送
+  const canSubmit = input.trim().length > 0 || files.length > 0
 
   return (
     <PromptInput
@@ -97,6 +100,7 @@ export function PromptInputWithActions() {
             size="icon"
             className="h-8 w-8 rounded-full"
             onClick={handleSubmit}
+            disabled={!canSubmit && !isLoading} // 添加 disabled 属性
           >
             {isLoading ? (
               <Square className="size-5 fill-current" />
