@@ -33,31 +33,38 @@ const data = {
   ],
   favorites: [
     {
+      id:"1",
       name: "修复BUG",
       url: "/id",
     },
     {
-      name: "修复BUG1",
+      id: "2",
+      name: "修复BUG",
       url: "/id",
     },
     {
-      name: "修复BUG2",
+      id: "3",
+      name: "修复BUG",
       url: "/id",
     },
     {
-      name: "修复BUG3",
+      id: "4",
+      name: "修复BUG",
       url: "/id",
     },
     {
-      name: "修复BUG4",
+      id: "5",
+      name: "修复BUG",
       url: "/id",
     },
     {
-      name: "修复BUG5",
+      id: "6",
+      name: "修复BUG",
       url: "/id",
     },
     {
-      name: "修复BUG6",
+      id: "7",
+      name: "修复BUG",
       url: "/id",
     },
   ],

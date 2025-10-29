@@ -41,6 +41,7 @@ export function NavFavorites({
   favorites,
 }: {
   favorites: {
+    id: string
     name: string
     url: string
   }[]
@@ -66,7 +67,7 @@ export function NavFavorites({
         </div>
         <SidebarMenu>
           {favorites.map((item) => (
-            <SidebarMenuItem key={item.name}>
+            <SidebarMenuItem key={item.id}>
               <SidebarMenuButton asChild>
                 <Link href={item.url} title={item.name}>
                   <span>{item.name}</span>
@@ -112,7 +113,8 @@ export function NavFavorites({
             <ScrollArea className="h-66">
               {favorites.map((item) => (
                 <CommandItem
-                  key={item.name}
+                  key={item.id}
+                  value={item.id}
                   onSelect={() => {
                     setSearchOpen(false)
                     router.push(item.url)
