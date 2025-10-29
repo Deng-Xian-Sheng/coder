@@ -15,6 +15,7 @@ import React, {
   useRef,
   useState,
 } from "react"
+import { TextareaWithScrollbar } from "../textarea-scrollbar"
 
 type PromptInputContextType = {
   isLoading: boolean
@@ -134,13 +135,13 @@ function PromptInputTextarea({
   }
 
   return (
-    <Textarea
+    <TextareaWithScrollbar
       ref={textareaRef}
       value={value}
       onChange={(e) => setValue(e.target.value)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "text-primary min-h-[44px] w-full resize-none border-none bg-transparent shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
+        "max-h-[216px] text-primary min-h-[44px] w-full resize-none border-none bg-transparent shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
         className
       )}
       rows={1}
