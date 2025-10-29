@@ -15,7 +15,7 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { TextareaWithScrollbar } from "../textarea-scrollbar"
+import { TextareaWithScrollbar } from "@/components/textarea-scrollbar"
 
 type PromptInputContextType = {
   isLoading: boolean
