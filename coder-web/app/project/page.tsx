@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { FileTree } from "@/components/file-tree"
 import { useFileTree } from "@/hooks/use-file-tree"
-import { useState, useCallback } from "react"
+import { useState, useCallback, useRef } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { TextareaWithScrollbar } from "@/components/textarea-scrollbar"
 import { toast } from "sonner"
@@ -19,6 +19,9 @@ import {
     EmptyMedia,
     EmptyTitle,
 } from "@/components/ui/empty"
+import { Lightbulb } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { ProjectPrompt } from "@/components/project-prompt"
 
 export const mockFileTree = [
     {
@@ -57,16 +60,24 @@ export default function Page() {
 
     // tokens 相关的状态
     // todo 调用接口获得真实数据
-    const currentTokens = 1234
+    const currentTokens = 3500
     const maxTokens = 4096
     const progressValue = (currentTokens / maxTokens) * 100
 
     const [selectedFiles, setSelectedFiles] = useState<string[]>([])
+    const [promptText, setPromptText] = useState("")
+    const promptRef = useRef<HTMLTextAreaElement>(null)
+
     const handleSelectionChange = useCallback(async (paths: string[]) => {
         // 更新本地状态
         setSelectedFiles(paths);
         toast(paths)
     }, []);
+
+    const handleTemplateSelect = useCallback((content: string) => {
+        setPromptText(prev => prev ? `${prev}\n\n${content}` : content)
+        promptRef.current?.focus()
+    }, [])
 
     return (
         <div className="flex flex-col">
@@ -78,8 +89,17 @@ export default function Page() {
             <div className="flex-2 flex justify-center mt-2">
                 <div className="w-full max-w-2xl">
                     <div className="grid w-full gap-3">
-                        <Label>提示词</Label>
-                        <TextareaWithScrollbar placeholder="项目介绍、需求、逻辑、当前的任务……" className="max-h-24 bg-muted/50" />
+                        <div className="flex space-x-2">
+                            <Label>提示词</Label>
+                            <ProjectPrompt onTemplateSelect={handleTemplateSelect} />
+                        </div>
+                        <TextareaWithScrollbar
+                            placeholder="项目介绍、需求、逻辑、当前的任务……"
+                            className="max-h-24 bg-muted/50"
+                            value={promptText}
+                            onChange={(e) => setPromptText(e.target.value)}
+                            ref={promptRef}
+                        />
                         <p className="text-muted-foreground text-xs">
                             及时更改它，让模型了解你的研发进度；它被附加到每个会话中，多会话复用。
                         </p>
@@ -95,7 +115,20 @@ export default function Page() {
                             <span className="text-sm text-muted-foreground whitespace-nowrap">
                                 {currentTokens.toLocaleString()} tokens
                             </span>
-                            <Progress value={progressValue} className="flex-1" />
+                            <Progress
+                                value={progressValue}
+                                className={cn(
+                                    "flex-1",
+                                    "**:data-[slot=progress-indicator]:transition-colors",
+                                    progressValue >= 80 &&
+                                    "**:data-[slot=progress-indicator]:bg-linear-to-l " +
+                                    "**:data-[slot=progress-indicator]:from-red-500 " +
+                                    "**:data-[slot=progress-indicator]:from-0% " +
+                                    "**:data-[slot=progress-indicator]:via-primary " +
+                                    "**:data-[slot=progress-indicator]:via-20% " +  // 20% 位置就变成主色
+                                    "**:data-[slot=progress-indicator]:to-primary"
+                                )}
+                            />
                             <span className="text-sm text-muted-foreground whitespace-nowrap">
                                 {maxTokens.toLocaleString()} tokens
                             </span>
@@ -114,7 +147,7 @@ export default function Page() {
                                 <Empty className="border border-dashed">
                                     <EmptyHeader>
                                         <EmptyMedia variant="icon">
-                                            <IconFile/>
+                                            <IconFile />
                                         </EmptyMedia>
                                         <EmptyTitle>没有项目文件</EmptyTitle>
                                         <EmptyDescription>
