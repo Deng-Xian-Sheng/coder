@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { ArrowUp, Paperclip, Square, X } from "lucide-react"
 import { useRef, useState } from "react"
+import { Tool } from "@/components/ui/tool"
 
 export function PromptInputWithActions() {
   const [input, setInput] = useState("")
@@ -77,7 +78,7 @@ export function PromptInputWithActions() {
       <PromptInputTextarea placeholder="500行代码以内的任务……" />
 
       <PromptInputActions className="flex items-center justify-between gap-2 pt-2">
-        <PromptInputAction tooltip="Attach files">
+        <PromptInputAction tooltip="附加文件">
           <label
             htmlFor="file-upload"
             className="hover:bg-secondary-foreground/10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl"
