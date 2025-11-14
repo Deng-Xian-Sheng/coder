@@ -16,6 +16,17 @@ import React, {
   useState,
 } from "react"
 import { TextareaWithScrollbar } from "@/components/textarea-scrollbar"
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { useFloating } from '@floating-ui/react';
+import { offset } from '@floating-ui/react';
 
 type PromptInputContextType = {
   isLoading: boolean
@@ -30,7 +41,7 @@ type PromptInputContextType = {
 const PromptInputContext = createContext<PromptInputContextType>({
   isLoading: false,
   value: "",
-  setValue: () => {},
+  setValue: () => { },
   maxHeight: 240,
   onSubmit: undefined,
   disabled: false,
@@ -53,6 +64,7 @@ type PromptInputProps = {
   onSubmit?: () => void
   children: React.ReactNode
   className?: string
+  showPromptOptimizationCard: boolean
 }
 
 function PromptInput({
@@ -63,9 +75,14 @@ function PromptInput({
   onValueChange,
   onSubmit,
   children,
+  showPromptOptimizationCard,
 }: PromptInputProps) {
   const [internalValue, setInternalValue] = useState(value || "")
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const { refs, floatingStyles } = useFloating({
+    placement: "top",
+    middleware: [offset(10)],
+  });
 
   const handleChange = (newValue: string) => {
     setInternalValue(newValue)
@@ -90,8 +107,24 @@ function PromptInput({
             className
           )}
           onClick={() => textareaRef.current?.focus()}
+          ref={refs.setReference}
         >
           {children}
+        </div>
+        <div
+          ref={refs.setFloating}
+          style={{
+            ...floatingStyles,
+            visibility: showPromptOptimizationCard
+              ? 'visible'
+              : 'hidden',
+          }}
+        >
+          <Card>
+            <CardContent>
+              <p>Card Content</p>
+            </CardContent>
+          </Card>
         </div>
       </PromptInputContext.Provider>
     </TooltipProvider>
@@ -141,7 +174,7 @@ function PromptInputTextarea({
       onChange={(e) => setValue(e.target.value)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "text-primary min-h-[44px] w-full resize-none border-none bg-transparent shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
+        "text-primary min-h-11 w-full resize-none border-none bg-transparent shadow-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0",
         className
       )}
       rows={1}

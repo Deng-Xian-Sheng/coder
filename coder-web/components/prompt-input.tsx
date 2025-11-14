@@ -16,6 +16,7 @@ export function PromptInputWithActions() {
   const [isLoading, setIsLoading] = useState(false)
   const [files, setFiles] = useState<File[]>([])
   const uploadInputRef = useRef<HTMLInputElement>(null)
+  const [showPromptOptimizationCard, setPromptOptimizationCard] = useState(false)
 
   const handleSubmit = () => {
     if (input.trim() || files.length > 0) {
@@ -41,7 +42,7 @@ export function PromptInputWithActions() {
       uploadInputRef.current.value = ""
     }
   }
-  
+
   // 添加一个计算属性来判断是否可以发送
   const canSubmit = input.trim().length > 0 || files.length > 0
 
@@ -53,6 +54,7 @@ export function PromptInputWithActions() {
       onSubmit={handleSubmit}
       className="w-full max-w-2xl bg-card/50"
       maxHeight={216}
+      showPromptOptimizationCard={showPromptOptimizationCard}
     >
       {files.length > 0 && (
         <div className="flex flex-wrap gap-2 pb-2">
