@@ -116,7 +116,7 @@ function PromptInput({
           {children}
         </div>
         <div
-          className="w-2xl h-28 border bg-card rounded-3xl"
+          className="w-2xl h-28 border bg-background rounded-3xl"
           ref={refs.setFloating}
           style={{
             ...floatingStyles,
@@ -125,17 +125,19 @@ function PromptInput({
               : 'hidden',
           }}
         >
-          <Loader variant="loading-dots" className="pl-3"/>
-          <ScrollArea
-            className="w-full h-24 pl-3 pr-3 pb-3"
-          >
-            Jokester began sneaking into the castle in the middle of the night and leaving
-            jokes all over the place: under the king's pillow, in his soup, even in the
-            royal toilet. The king was furious, but he couldn't seem to stop Jokester. And
-            then, one day, the people of the kingdom discovered that the jokes left by
-            Jokester were so funny that they couldn't help but laugh. And once they
-            started laughing, they couldn't stop.
-          </ScrollArea>
+          <div className="bg-card/50">
+            <Loader variant="loading-dots" className="pl-3" />
+            <ScrollArea
+              className="w-full h-24 pl-3 pr-3 pb-3"
+            >
+              Jokester began sneaking into the castle in the middle of the night and leaving
+              jokes all over the place: under the king's pillow, in his soup, even in the
+              royal toilet. The king was furious, but he couldn't seem to stop Jokester. And
+              then, one day, the people of the kingdom discovered that the jokes left by
+              Jokester were so funny that they couldn't help but laugh. And once they
+              started laughing, they couldn't stop.
+            </ScrollArea>
+          </div>
         </div>
       </PromptInputContext.Provider>
     </TooltipProvider>
