@@ -10,13 +10,14 @@ import { Button } from "@/components/ui/button"
 import { ArrowUp, Paperclip, Square, X } from "lucide-react"
 import { useRef, useState } from "react"
 import { Tool } from "@/components/ui/tool"
+import { setInterval } from "timers"
 
 export function PromptInputWithActions() {
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [files, setFiles] = useState<File[]>([])
   const uploadInputRef = useRef<HTMLInputElement>(null)
-  const [showPromptOptimizationCard, setPromptOptimizationCard] = useState(false)
+  const [showPromptOptimizationCard, setPromptOptimizationCard] = useState(true)
 
   const handleSubmit = () => {
     if (input.trim() || files.length > 0) {
