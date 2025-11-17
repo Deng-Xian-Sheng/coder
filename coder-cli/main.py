@@ -1,5 +1,9 @@
 import os
 import json
+from fastapi import FastAPI
+import uvicorn
+
+app = FastAPI()
 
 CONFIG_FILE_PATH = os.path.expanduser("~/.coder/config.json")
 
@@ -9,21 +13,42 @@ def cli():
         with open(CONFIG_FILE_PATH, "w", encoding="utf-8") as f:
             json.dump({
                 "base_url":"",
-                "access_token":""
+                "access_token":"",
+                "host":"",
+                "port":0
             }, f, ensure_ascii=False, indent=4)
 
     with open(CONFIG_FILE_PATH, "r", encoding="utf-8") as f:
         c = json.load(f)
-        if c["base_url"] and c["access_token"]:
+        if c["base_url"] and c["access_token"] and c["host"] and c["port"]:
             return
 
-    c["base_url"] = input("请输入OpenAIAPI兼容的base_url，为空则使用魔塔社区的：").strip()
-    c["access_token"] = input("请输入模型接口的access_token：").strip()
+    c["base_url"] = input("请输入OpenAIAPI兼容的base_url，直接回车则使用魔塔社区的：").strip()
     if not c["base_url"]:
         c["base_url"] = "https://api-inference.modelscope.cn/v1"
+    
+    c["access_token"] = input("请输入模型接口的access_token：").strip()
+    if not c["access_token"]:
+        print("access_token 不能为空，请重新来过")
+        exit(1)
+    
+    c["host"] = input("请输入Web服务允许的IP，127.0.0.1或者0.0.0.0之类，直接回车则使用0.0.0.0：").strip()
+    if not c["host"]:
+        c["host"] = "0.0.0.0"
+
+    c["port"] = input("请输入Web服务监听端口，直接回车则使用10101：").strip()
+    if not c["port"]:
+        c["port"] = 10101
 
     with open(CONFIG_FILE_PATH, "w", encoding="utf-8") as f:
         json.dump(c, f, ensure_ascii=False, indent=4)
 
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
+
 if __name__ == "__main__":
     cli()
+    with open(CONFIG_FILE_PATH, "r") as f:
+        c = json.load(f)
+    uvicorn.run("main:app", host=c["host"], port=c["port"], reload=False)
