@@ -40,17 +40,6 @@ export const mockFileTree = [
             },
             { name: 'App.tsx', type: 'text' as const, path: 'src/App.tsx' },
             { name: 'aaa.docx', type: 'other' as const, path: 'src/aaa.docx', disabled: true },
-            {
-                name: 'components',
-                type: 'folder' as const,
-                path: 'src/components2',
-                children: [
-                    { name: 'Button.tsx', type: 'text' as const, path: 'src/components2/Button.tsx' },
-                    { name: 'logo.png', type: 'image' as const, path: 'src/components2/logo.png' },
-                ]
-            },
-            { name: 'App.tsx', type: 'text' as const, path: 'src2/App.tsx' },
-            { name: 'aaa.docx', type: 'other' as const, path: 'src2/aaa.docx', disabled: true },
         ]
     },
     { name: 'package.json', type: 'text' as const, path: 'package.json' },

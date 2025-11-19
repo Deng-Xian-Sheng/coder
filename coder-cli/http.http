@@ -1,0 +1,4 @@
+PUT http://127.0.0.1:10101/api/update_project_selected_file_list
+Content-Type: application/json
+
+["1111", "1111", "1111"]
