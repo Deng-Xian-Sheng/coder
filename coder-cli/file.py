@@ -526,3 +526,5 @@ def _looks_binary(path: Path, blocksize: int = 2048) -> bool:
 
     # 非文本字符超过 30% 则认为是二进制
     return (nontext / len(chunk)) > 0.30
+
+__all__ = ["get_type", "scan_file_tree", "get_root_dir"]
