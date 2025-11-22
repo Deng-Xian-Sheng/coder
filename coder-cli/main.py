@@ -6,6 +6,7 @@ import file, project
 from typing import Any, Dict, List
 import token_count
 import config
+import messages
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -49,4 +50,5 @@ if __name__ == "__main__":
     with open(config.CONFIG_FILE_PATH, "r") as f:
         c = json.load(f)
     project.create_config()
+    messages.create_messages_dir()
     uvicorn.run("main:app", host=c["host"], port=c["port"], reload=False)
