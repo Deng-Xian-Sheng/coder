@@ -28,7 +28,7 @@ def _get_project_messages_path()->str:
     project_messages_path = os.path.join(code_dir, MESSAGES_FILE_DIR)
     return project_messages_path
 
-def add_title(message_uuid: str, title: str):
+def _find_file_path_by_uuid(message_uuid: str)->str:
     messages_path = _get_project_messages_path()
     file_list = os.listdir(messages_path)
     file_list = sorted(file_list, key=lambda x: x, reverse=True)
@@ -39,6 +39,10 @@ def add_title(message_uuid: str, title: str):
         find_file = v
         break
     file_path = os.path.join(messages_path, find_file)
+    return file_path
+
+def add_title(message_uuid: str, title: str):
+    file_path = _find_file_path_by_uuid(message_uuid)
     with open(file_path, "r", encoding="utf-8") as f:
         file_data = json.load(f)
     file_data["title"] = title
@@ -71,4 +75,10 @@ def get_message_list_sort_update_desc(limit: int)->list[object]:
 
     return messages[:limit]
 
-__all__ = ["create_messages_dir", "get_message_list_sort_update_desc", "add_title", "create_message"]
+def get_one_message(message_uuid: str)->object:
+    file_path = _find_file_path_by_uuid(message_uuid)
+    with open(file_path, "r", encoding="utf-8") as f:
+        file_data = json.load(f)
+    return file_data
+
+__all__ = ["create_messages_dir", "get_message_list_sort_update_desc", "add_title", "create_message", "get_one_message"]
