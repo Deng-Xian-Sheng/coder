@@ -43,6 +43,14 @@ def get_project_prompt():
 def update_project_prompt(project_prompt: str):
     return project.update_project_prompt(project_prompt)
 
+@api_router.get("/get_message_list_sort_update_desc", response_model=list[object])
+def get_message_list_sort_update_desc(page: int, size: int):
+    return messages.get_message_list_sort_update_desc(page, size)
+
+@api_router.get("/get_one_message", response_model=object)
+def get_one_message(message_uuid: str):
+    return messages.get_one_message(message_uuid)
+
 app.include_router(api_router)
 
 if __name__ == "__main__":

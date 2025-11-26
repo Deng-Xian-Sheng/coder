@@ -63,17 +63,17 @@ def create_message(message: list[object])->str:
         }, f, ensure_ascii=False, indent=4)
     return message_uuid
 
-def get_message_list_sort_update_desc(limit: int)->list[object]:
+def get_message_list_sort_update_desc(page: int, size: int)->list[object]:
     messages_path = _get_project_messages_path()
     messages_file = os.listdir(messages_path)
     messages = []
     for v in messages_file:
-        with open(v, "r", encoding="utf-8") as f:
+        with open(os.path.join(messages_path, v), "r", encoding="utf-8") as f:
             messages.append(json.load(f))
 
     messages = sorted(messages, key=lambda x: x['update_time'], reverse=True)
 
-    return messages[:limit]
+    return messages[(page-1) * size:page * size]
 
 def get_one_message(message_uuid: str)->object:
     file_path = _find_file_path_by_uuid(message_uuid)
