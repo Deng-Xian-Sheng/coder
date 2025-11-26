@@ -12,8 +12,9 @@ def _init():
       c = json.load(f)
     openai_api_client = openai.OpenAI(base_url=c["base_url"], api_key=c["access_token"])
 
-def get_models():
+def get_models() -> list[str]:
     _init()
-    return openai_api_client.models.list().data
+    items = openai_api_client.models.list()
+    return [item.id for item in items.data]
 
 __all__ = ["get_models"]

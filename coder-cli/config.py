@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 import json
 import openai_api
+import getpass
 
 CONFIG_FILE_PATH = os.path.expanduser("~/.coder/config.json")
 
@@ -27,7 +28,7 @@ def cli():
     if not c["base_url"]:
         c["base_url"] = "https://api-inference.modelscope.cn/v1"
     
-    c["access_token"] = input("请输入模型接口的access_token：").strip()
+    c["access_token"] = getpass.getpass("请输入模型接口的access_token：").strip()
     if not c["access_token"]:
         print("access_token 不能为空，请重新来过")
         exit(1)

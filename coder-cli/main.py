@@ -22,7 +22,7 @@ def scan_file_tree():
     
     return file.scan_file_tree(disabled_image)
 
-@api_router.get("/get_project_selected_file_list", response_model=dict[str, any])
+@api_router.get("/get_project_selected_file_list", response_model=dict[str, Any])
 def get_project_selected_file_list():
     c = project.get_config()
     current_token = token_count.token_count(c["project_selected_file_list"])
