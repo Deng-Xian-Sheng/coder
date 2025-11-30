@@ -51,6 +51,10 @@ def get_message_list_sort_update_desc(page: int, size: int):
 def get_one_message(message_uuid: str):
     return messages.get_one_message(message_uuid)
 
+@api_router.get("get_project_name", response_model=str)
+def get_project_name():
+    return os.path.basename(os.path.normpath(file.get_root_dir()))
+
 app.include_router(api_router)
 
 if __name__ == "__main__":
